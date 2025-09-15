@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* IT Jobs - Modern Tech Job Board Design System
+Cool color scheme with indigo, teal, and slate for a polished startup-SaaS feel
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors - Clean whites and light grays */
+    --background: 0 0% 100%;
+    --foreground: 215 25% 15%;
+    
+    /* Card components with subtle elevation */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    
+    /* Popover components */
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+    
+    /* Primary - Rich indigo for CTAs and brand */
+    --primary: 238 75% 65%;
+    --primary-hover: 238 75% 58%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Subtle slate background for cards */
+    --secondary: 215 20% 97%;
+    --secondary-foreground: 215 25% 25%;
+    
+    /* Muted - For subtle text and backgrounds */
+    --muted: 215 20% 95%;
+    --muted-foreground: 215 15% 50%;
+    
+    /* Accent - Vibrant teal for highlights */
+    --accent: 178 75% 55%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Destructive - For error states */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Border and input styling */
+    --border: 215 20% 88%;
+    --input: 215 20% 93%;
+    --ring: 238 75% 65%;
+
+    --radius: 0.75rem;
+    
+    /* Custom gradients with indigo and teal */
+    --gradient-primary: linear-gradient(135deg, hsl(238 75% 65%), hsl(178 75% 55%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(215 20% 98%));
+    --gradient-hero: linear-gradient(135deg, hsl(238 75% 65%) 0%, hsl(200 75% 60%) 50%, hsl(178 75% 55%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(215 20% 99%));
+    
+    /* Elevated shadows with brand colors */
+    --shadow-primary: 0 10px 30px -5px hsl(238 75% 65% / 0.25);
+    --shadow-card: 0 4px 20px -2px hsl(215 25% 15% / 0.1);
+    --shadow-elegant: 0 20px 60px -10px hsl(238 75% 65% / 0.2);
+    --shadow-highlight: 0 0 0 1px hsl(238 75% 65% / 0.1), 0 8px 32px -4px hsl(238 75% 65% / 0.15);
+    
+    /* Animation and transition tokens */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark theme with rich slate backgrounds */
+    --background: 215 30% 7%;
+    --foreground: 215 20% 95%;
+
+    --card: 215 25% 10%;
+    --card-foreground: 215 20% 95%;
+
+    --popover: 215 25% 10%;
+    --popover-foreground: 215 20% 95%;
+
+    --primary: 238 75% 70%;
+    --primary-foreground: 215 30% 7%;
+
+    --secondary: 215 25% 15%;
+    --secondary-foreground: 215 15% 85%;
+
+    --muted: 215 25% 13%;
+    --muted-foreground: 215 10% 65%;
+
+    --accent: 178 75% 60%;
+    --accent-foreground: 215 30% 7%;
+
+    --destructive: 0 75% 65%;
+    --destructive-foreground: 215 20% 95%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 15%;
+    --ring: 238 75% 70%;
+    
+    /* Dark theme gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(238 75% 70%), hsl(178 75% 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(238 75% 70%) 0%, hsl(200 75% 65%) 50%, hsl(178 75% 60%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(215 25% 10%), hsl(215 20% 12%));
+    
+    /* Dark theme shadows */
+    --shadow-primary: 0 10px 30px -5px hsl(238 75% 70% / 0.3);
+    --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.3);
+    --shadow-elegant: 0 20px 60px -10px hsl(238 75% 70% / 0.25);
+    --shadow-highlight: 0 0 0 1px hsl(238 75% 70% / 0.2), 0 8px 32px -4px hsl(238 75% 70% / 0.2);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+/* Custom utility classes for the design system */
+@layer components {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  .shadow-highlight {
+    box-shadow: var(--shadow-highlight);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+  
+  /* Hero section styles */
+  .hero-text {
+    @apply text-4xl md:text-6xl font-bold leading-tight;
+    background: linear-gradient(135deg, hsl(215 25% 15%), hsl(238 75% 65%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .dark .hero-text {
+    background: linear-gradient(135deg, hsl(215 20% 95%), hsl(238 75% 70%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Gradient text utility */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(215 25% 15%), hsl(238 75% 65%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .dark .gradient-text {
+    background: linear-gradient(135deg, hsl(215 20% 95%), hsl(238 75% 70%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Interactive elements */
+  .hover-lift {
+    @apply transition-smooth hover:scale-105 hover:shadow-card;
+  }
+  
+  .hover-glow {
+    @apply transition-smooth hover:shadow-primary;
+  }
+  
+  /* Line clamp utility */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
